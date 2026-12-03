@@ -1,0 +1,77 @@
+# Retrocomputing Arena — Repository File Tree
+
+*Generated from `git ls-files` (46 tracked files). ★ = live authority file (roadmap, workflow, validated wiring, connection table, firmware source — read it from HEAD, never recite from memory). Raw URL of any path: `https://raw.githubusercontent.com/Echopraxium/retrocomputing-arena/main/<path>`. Regenerate with `python cli_tools/ra_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+
+- **cli_tools/**
+  - ra_generate_filetree.py
+- **docs/**
+  - **reboot-kit/**
+    - RA_FileTree.md
+    - RA_ReferenceCorpus.md
+    - RA_ReferenceCorpus_Bootstrap.md
+    - RA_SmartPrompt.md
+    - RA_Workflow.md ★
+  - ROADMAP.md ★
+- **hardware/**
+  - **displays/**
+    - README.md
+  - **drivers/**
+    - README.md
+  - **generic-ics/**
+    - **555/**
+      - README.md
+    - **74xx/**
+      - README.md
+  - **memories/**
+    - README.md
+  - **peripherals/**
+    - README.md
+  - README.md
+- **platforms/**
+  - **z80/**
+    - **builds/**
+      - **breadboard-v1/**
+        - **docs/**
+          - recap_2026-11-27_fr.md
+          - WIRING.md ★
+        - **firmware/**
+          - **counter_hex_595/**
+            - counter_hex_595.asm ★
+            - counter_hex_595.bin _(EEPROM image)_
+          - **max7219_panel/**
+            - max7219_panel.asm ★
+            - max7219_panel.bin _(EEPROM image)_
+        - **hardware/**
+          - **kicad/**
+            - **z80_breadboard/**
+              - sym-lib-table
+              - z80.kicad_sym
+              - z80_breadboard.kicad_pro
+              - z80_breadboard.kicad_sch _(KiCad schematic)_
+              - z80_breadboard.pdf _(PDF)_
+            - check_netlist.py
+            - gen.py ★
+            - symq.py
+        - README.md
+    - **datasheets/**
+      - README.md
+    - **tools/**
+      - build.py
+      - sim.py
+    - README.md
+  - README.md
+- **tools/**
+  - **hardware/**
+    - logic-analyzer.md
+    - multimeter.md
+    - oscilloscope.md
+    - xgecu-t48.md
+  - **software/**
+    - kicad.md
+    - z80asm.md
+  - README.md
+- .gitattributes
+- .gitignore
+- _open_cmd_window.bat
+- LICENSE
+- README.md

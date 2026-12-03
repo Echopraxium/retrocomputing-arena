@@ -37,26 +37,36 @@ retrocomputing-arena/
 │   ├── displays/              SA03-11EWA, SM420361K, ST7789
 │   ├── drivers/               MAX7219, ULN2803A, PCF8574
 │   └── peripherals/           68B50 ACIA, 6532 RIOT...
-└── tools/                     how the tools are set up and used
-    ├── hardware/              XGecu T48, logic analyser, oscilloscope, multimeter
-    └── software/              z80asm, KiCad
+├── tools/                     how the tools are set up and used
+│   ├── hardware/              XGecu T48, logic analyser, oscilloscope, multimeter
+│   └── software/              z80asm, KiCad
+├── docs/
+│   ├── ROADMAP.md             steps, current status, next action
+│   └── reboot-kit/            Claude project corpus (smart prompt, router, workflow, file tree)
+└── cli_tools/                 ra_generate_filetree.py
 ```
+
+Full path map: [`docs/reboot-kit/RA_FileTree.md`](docs/reboot-kit/RA_FileTree.md) (generated). How the work is run: [`docs/reboot-kit/RA_Workflow.md`](docs/reboot-kit/RA_Workflow.md).
 
 Each folder has a README that doubles as an index: datasheet PDFs go next to it.
 
 ## 🛠️ Roadmap
 
-- [x] Power supply (MB102) and breadboard validated
-- [x] NE555 clock, buffered by a 74HC14
-- [x] Z80 free-running, then running code from the AT28C256 EEPROM (address LEDs, /HALT check)
-- [ ] Output port: 74HC595 + one 7-segment display (0..F counter)
-- [ ] MAX7219 panel: 4-digit address + 2-digit data
-- [ ] 32 KiB RAM (HM62256) → stack, CALL/RET
-- [ ] Clean I/O decoding (74HC138 / 74HC574 / 74HC32)
-- [ ] ROM monitor (MPF-1 / KIM-1 style, hex keypad)
-- [ ] Serial console (68B50 ACIA or Z80 SIO + USB-serial adapter)
-- [ ] Mass storage (CompactFlash IDE or SD over SPI) and CP/M boot
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the status, the next action and the acceptance criteria of each step.
+
+- [x] Z0 — Power, NE555 clock, Z80 running code from the AT28C256 EEPROM
+- [ ] Z1 — Output port: 74HC595 + one 7-segment display (0..F counter)
+- [ ] Z2 — MAX7219 panel: 4-digit address + 2-digit data
+- [ ] Z3 — 32 KiB RAM (HM62256) → stack, CALL/RET
+- [ ] Z4 — Clean I/O decoding (74HC138 / 74HC574 / 74HC32)
+- [ ] Z5 — ROM monitor (MPF-1 / KIM-1 style, hex keypad)
+- [ ] Z6 — Serial console (68B50 ACIA or Z80 SIO + USB-serial adapter)
+- [ ] Z7 — Mass storage (CompactFlash IDE or SD over SPI) and CP/M boot
 
 ## License
 
 See [LICENSE](LICENSE).
+
+---
+
+<sub>Prepared with the assistance of Claude AI, used as a tool under the author's direction.</sub>

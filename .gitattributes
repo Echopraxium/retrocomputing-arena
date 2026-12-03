@@ -1,0 +1,30 @@
+# ===== Retrocomputing Arena — .gitattributes =====
+# Pin end-of-line per type so Windows core.autocrlf cannot rewrite checked-out files
+# and create phantom CRLF. Committed bytes stay LF; only checkout EOL is set.
+
+# Default: text, normalized to LF in the repo and at checkout on every platform.
+* text=auto eol=lf
+
+# Windows batch scripts must be CRLF to run reliably under cmd.exe.
+*.bat text eol=crlf
+
+# POSIX shell scripts stay LF.
+*.sh  text eol=lf
+
+# Sources and KiCad files — LF, so the raw CDN and the tools see identical bytes.
+*.asm        text eol=lf
+*.py         text eol=lf
+*.kicad_sch  text eol=lf
+*.kicad_sym  text eol=lf
+*.kicad_pro  text eol=lf
+sym-lib-table text eol=lf
+
+# Binaries — never touched by EOL normalization.
+*.bin  binary
+*.hex  text eol=lf
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.zip  binary

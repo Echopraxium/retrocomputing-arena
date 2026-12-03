@@ -1,6 +1,6 @@
 # Z80 breadboard computer — breadboard-v1
 
-Step-by-step build of a Z80 computer on breadboards. Status and wiring details are kept in [`docs/`](docs/) (in French); this page is the quick reference.
+Step-by-step build of a Z80 computer on breadboards. Pin-by-pin wiring: [`docs/WIRING.md`](docs/WIRING.md). Status and next action: [`/docs/ROADMAP.md`](../../../../docs/ROADMAP.md). This page is the quick reference.
 
 ## Status
 
