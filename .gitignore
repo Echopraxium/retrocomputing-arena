@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+# KiCad generator / backups
+z80-breadboard/hardware/kicad/placed.json
+*.kicad_sch-bak
+*-backups/
+fp-info-cache
+*.kicad_prl
