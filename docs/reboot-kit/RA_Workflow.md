@@ -31,8 +31,12 @@ explain the hardware, not the programming.
 
 1. **Clone:** `git clone https://github.com/Echopraxium/retrocomputing-arena.git`
 2. **Claude project:** create the project, put the fetch directive in its custom
-   instructions, load the four resident files and enable web fetch — exact content in
+   instructions, load the single resident file and enable web fetch — exact content in
    `RA_ReferenceCorpus_Bootstrap.md` (*Minimal project corpus*).
+3. **GitHub Actions:** nothing to configure — `.github/workflows/filetree.yml` uses the
+   default `GITHUB_TOKEN`. If the repository's *Workflow permissions* are read-only
+   (Settings › Actions › General), set them to *Read and write* so the bot can commit
+   `RA_FileTree.md`.
 
 ---
 
@@ -45,14 +49,30 @@ explain the hardware, not the programming.
 3. **Prepare the minimum:** wiring list pin by pin (one chip at a time), firmware,
    schematic update.
 4. **Pass the simulation gate** (§1).
-5. **Deliver** git patches (`git am`; on Windows cmd pass full file names) with the
+5. **Deliver** git patches (`git am`; on Windows cmd pass full file names) — built on the
+   current HEAD, and **never touching `RA_FileTree.md`** (the Action owns it) — with the
    delivery report:
    done · left out · files changed · checks run (assembly, simulation, netlist) ·
    **off-power checks** · expected bench result · proposals (not built).
-6. **Bench gate** (Michel). Then update `docs/ROADMAP.md` (status, *Next action*) and, if
+6. **Apply and push** (Michel): `git pull` first — the Action may have committed a new
+   `RA_FileTree.md` after the previous push — then `git am` and `git push`. The Action
+   regenerates the file tree within a minute.
+7. **Bench gate** (Michel). Then update `docs/ROADMAP.md` (status, *Next action*) and, if
    the circuit changed, `WIRING.md`.
-7. After structural changes, regenerate `RA_FileTree.md`
-   (`python cli_tools/ra_generate_filetree.py`) and reload it into the project.
+
+## 3 bis. Lazy loading
+
+The Claude project keeps almost nothing resident. Everything is read from HEAD when it is
+needed, so nothing drifts and nothing has to be reloaded by hand:
+
+| When | What | How |
+|---|---|---|
+| Always (resident) | `RA_ReferenceCorpus_Bootstrap.md` | Project Knowledge — offline fallback |
+| Every session start | `RA_SmartPrompt.md` → `ROADMAP.md`, `RA_FileTree.md`, `RA_Workflow.md` | fetched from HEAD |
+| On demand | everything else (wiring, firmware, datasheet indexes, router…) | path from `RA_FileTree.md`, fetched from HEAD |
+
+`RA_FileTree.md` is the map that makes on-demand reading possible; the GitHub Action keeps
+it exact after every push.
 
 ---
 

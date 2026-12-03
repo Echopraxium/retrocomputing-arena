@@ -1,7 +1,10 @@
 # Retrocomputing Arena — Repository File Tree
 
-*Generated from `git ls-files` (46 tracked files). ★ = live authority file (roadmap, workflow, validated wiring, connection table, firmware source — read it from HEAD, never recite from memory). Raw URL of any path: `https://raw.githubusercontent.com/Echopraxium/retrocomputing-arena/main/<path>`. Regenerate with `python cli_tools/ra_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (47 tracked files). ★ = live authority file (roadmap, workflow, validated wiring, connection table, firmware source — read it from HEAD, never recite from memory). Raw URL of any path: `https://raw.githubusercontent.com/Echopraxium/retrocomputing-arena/main/<path>`. Regenerated automatically on every push to `main` by the GitHub Action `.github/workflows/filetree.yml` (script: `cli_tools/ra_generate_filetree.py`) — never edit it by hand, and fetch it from HEAD rather than keeping a copy.*
 
+- **.github/**
+  - **workflows/**
+    - filetree.yml
 - **cli_tools/**
   - ra_generate_filetree.py
 - **docs/**

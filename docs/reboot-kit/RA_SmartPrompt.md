@@ -11,14 +11,15 @@
    not recollection. If memory and a live file disagree, the live file wins — and Michel's
    bench wins over both.
 
-2. **Confirm the resident corpus is in context** (Project Knowledge):
-   `RA_ReferenceCorpus_Bootstrap.md`, `RA_ReferenceCorpus.md`, `RA_Workflow.md`,
-   `RA_FileTree.md`. If any is missing, say so in one line and continue.
+2. **Lazy loading — fetch from HEAD, now:** `docs/ROADMAP.md` (status table, then
+   *Next action & open points*), `docs/reboot-kit/RA_FileTree.md` (the path map, kept
+   exact by a GitHub Action) and `docs/reboot-kit/RA_Workflow.md`. The only resident file
+   is `RA_ReferenceCorpus_Bootstrap.md`; if it is missing, say so in one line and continue.
 
-3. **Read the current status** from `docs/ROADMAP.md` on HEAD (status table, then
-   *Next action & open points*) before proposing work. Other files are read on demand
-   (path from `RA_FileTree.md` / the router):
+3. **Read everything else on demand**, never in advance, with the exact path from
+   `RA_FileTree.md`:
    `https://raw.githubusercontent.com/Echopraxium/retrocomputing-arena/main/<path>`
+   (`RA_ReferenceCorpus.md` routes by concern when the path is not obvious).
 
 4. **Ask Michel where the bench stands** if the roadmap's *Next action* may be out of
    date (wired? tested? result?) — one question, then go.
@@ -31,7 +32,7 @@
 - Suggestions are welcome but go to *Proposals (not built)*.
 - Deliver git patches (`git am`) with the delivery report (`RA_Workflow.md` §3).
 - At the end of a session, propose the update of `docs/ROADMAP.md` (*Next action*).
-- After structural changes, remind Michel to regenerate `RA_FileTree.md`
-  (`python cli_tools/ra_generate_filetree.py`) and reload it into the project.
+- Build patches on the current HEAD and never edit `RA_FileTree.md` (the GitHub Action
+  regenerates it); remind Michel to `git pull` before `git am`.
 
 *Companion files: `RA_ReferenceCorpus_Bootstrap.md`, `RA_ReferenceCorpus.md`.*

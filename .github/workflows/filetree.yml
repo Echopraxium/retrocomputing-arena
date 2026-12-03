@@ -1,0 +1,53 @@
+# .github/workflows/filetree.yml
+# Keeps docs/reboot-kit/RA_FileTree.md in sync with the repository (lazy loading:
+# the Claude project fetches it from HEAD at session start instead of keeping a
+# resident copy that drifts).
+#
+# On every push to main, runs cli_tools/ra_generate_filetree.py on the pushed
+# tree; if the file tree changed, commits it back as github-actions[bot].
+# The bot commit does not trigger this workflow again (pushes made with
+# GITHUB_TOKEN never start new workflow runs).
+#
+# Consequence for local work: after a push that adds, moves or deletes files,
+# run `git pull` before applying the next patch. Patches never edit
+# RA_FileTree.md by hand — this workflow owns it.
+
+name: Regenerate file tree
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: filetree
+  cancel-in-progress: false
+
+jobs:
+  filetree:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate RA_FileTree.md
+        run: python cli_tools/ra_generate_filetree.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- docs/reboot-kit/RA_FileTree.md; then
+            echo "File tree already up to date."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reboot-kit/RA_FileTree.md
+          git commit -m "Regenerate RA_FileTree.md (${GITHUB_SHA::7})"
+          git pull --rebase origin main
+          git push

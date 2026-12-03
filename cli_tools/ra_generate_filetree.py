@@ -14,10 +14,13 @@ the local disk (Windows especially) may differ in CASE from what is really track
 GitHub raw is case-sensitive: reading the disk produces 404 URLs. `git ls-files`
 gives the EXACT repository paths and leaves out everything git-ignored.
 
-IMPORTANT — run it from an UP-TO-DATE clone, otherwise it photographs the local state:
-    git pull
+Normally run by the GitHub Action .github/workflows/filetree.yml on every push to
+main (lazy loading: the Claude project fetches the tree from HEAD, so it must never
+drift). Run it by hand only to preview, or with --check to see whether it is stale.
+
 Usage (from the repository root):
-    python cli_tools/ra_generate_filetree.py
+    python cli_tools/ra_generate_filetree.py           # rewrite RA_FileTree.md
+    python cli_tools/ra_generate_filetree.py --check   # exit 1 if it is out of date
 """
 
 import argparse
@@ -120,26 +123,31 @@ def render_tree(node, prefix_path="", indent=0, out=None):
     return out
 
 
-def write_tree(paths, outfile=TREE_OUTPUT):
+def render(paths):
     kept = sorted(p for p in paths if keep_for_tree(p))
-    missing = sorted(a for a in AUTHORITY_FILES if a not in kept)
-    tree = build_tree(kept)
-    body = render_tree(tree)
+    body = render_tree(build_tree(kept))
     header = (
         "# Retrocomputing Arena — Repository File Tree\n\n"
         f"*Generated from `git ls-files` ({len(kept)} tracked files). "
         "★ = live authority file (roadmap, workflow, validated wiring, connection table, "
         "firmware source — read it from HEAD, never recite from memory). "
         f"Raw URL of any path: `{REPO_URL}<path>`. "
-        "Regenerate with `python cli_tools/ra_generate_filetree.py` after structural "
-        "changes, then reload it into Project Knowledge.*\n\n"
+        "Regenerated automatically on every push to `main` by the GitHub Action "
+        "`.github/workflows/filetree.yml` (script: `cli_tools/ra_generate_filetree.py`) — "
+        "never edit it by hand, and fetch it from HEAD rather than keeping a copy.*\n\n"
     )
+    return kept, header + "\n".join(body) + "\n"
+
+
+def write_tree(paths, outfile=TREE_OUTPUT):
+    kept, text = render(paths)
+    missing = sorted(a for a in AUTHORITY_FILES if a not in kept)
     parent = os.path.dirname(outfile)
     if parent:
         os.makedirs(parent, exist_ok=True)
     with open(outfile, "w", encoding="utf-8", newline="\n") as f:
-        f.write(header + "\n".join(body) + "\n")
-    print(f"✅ {outfile} — {len(kept)} files, {len(body)} lines")
+        f.write(text)
+    print(f"✅ {outfile} — {len(kept)} files, {text.count(chr(10))} lines")
     for m in missing:
         print(f"⚠️  authority file not tracked (renamed or not committed yet?): {m}")
     return kept
@@ -148,6 +156,8 @@ def write_tree(paths, outfile=TREE_OUTPUT):
 def main():
     ap = argparse.ArgumentParser(description=f"Generates {TREE_OUTPUT} from git ls-files.")
     ap.add_argument("--out", metavar="PATH", help=f"output path (default: {TREE_OUTPUT})")
+    ap.add_argument("--check", action="store_true",
+                    help="do not write; exit 1 if the file tree is out of date")
     args = ap.parse_args()
 
     if not os.path.isdir(".git"):
@@ -155,14 +165,26 @@ def main():
         sys.exit(1)
 
     paths = list_tracked()
+    if args.check:
+        outfile = args.out or TREE_OUTPUT
+        _, text = render(paths)
+        try:
+            current = open(outfile, encoding="utf-8").read()
+        except FileNotFoundError:
+            current = ""
+        if current == text:
+            print(f"✅ {outfile} is up to date.")
+            sys.exit(0)
+        print(f"❌ {outfile} is out of date (the GitHub Action regenerates it on push).")
+        sys.exit(1)
+
     print("=" * 60)
     print(f"Source: git ls-files — {len(paths)} tracked files")
     print("=" * 60)
 
     write_tree(paths, args.out or TREE_OUTPUT)
 
-    print("\n⚠️  Make sure the clone is in sync with HEAD before publishing (git pull),")
-    print("    then commit RA_FileTree.md and reload it into the Claude project.")
+    print("\nℹ️  On GitHub, the Action .github/workflows/filetree.yml does this on every push.")
 
 
 if __name__ == "__main__":

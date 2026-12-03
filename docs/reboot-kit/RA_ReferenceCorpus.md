@@ -47,8 +47,9 @@
 | Invariants & conventions | `docs/reboot-kit/RA_ReferenceCorpus_Bootstrap.md` |
 | This router | `docs/reboot-kit/RA_ReferenceCorpus.md` |
 | Workflow | `docs/reboot-kit/RA_Workflow.md` |
-| Repo path map (generated) | `docs/reboot-kit/RA_FileTree.md` |
+| Repo path map (generated on every push) | `docs/reboot-kit/RA_FileTree.md` |
 | File-tree generator | `cli_tools/ra_generate_filetree.py` |
+| GitHub Action that runs it | `.github/workflows/filetree.yml` |
 
 ---
 

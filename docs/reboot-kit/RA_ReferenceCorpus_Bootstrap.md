@@ -39,11 +39,14 @@ This is a Retrocomputing Arena project. At the very start of every conversation,
    resident corpus, never from memory.
 ```
 
-**B — Resident in Project Knowledge (four files):** `RA_ReferenceCorpus_Bootstrap.md` (this
-file), `RA_ReferenceCorpus.md`, `RA_Workflow.md`, `RA_FileTree.md`. The file tree drifts;
-the owner regenerates it with `cli_tools/ra_generate_filetree.py` after structural changes.
+**B — Resident in Project Knowledge (one file):** `RA_ReferenceCorpus_Bootstrap.md` (this
+file) — the offline fallback. Nothing else: **lazy loading** (`RA_Workflow.md` §3 bis).
+The Smart Prompt fetches the roadmap, the file tree and the workflow at session start; the
+rest is read from HEAD on demand. `RA_FileTree.md` never drifts: the GitHub Action
+`.github/workflows/filetree.yml` regenerates it on every push.
 
-**C — Enable web fetch**, so everything else is read from HEAD on demand.
+**C — Enable web fetch**, so everything is read from HEAD. This is the single unavoidable
+dependency.
 
 ---
 
@@ -54,7 +57,8 @@ the owner regenerates it with `cli_tools/ra_generate_filetree.py` after structur
   a tool, in a small closing line of documents ("Prepared with the assistance of Claude AI,
   used as a tool under the author's direction"). It is never an author or a GitHub
   contributor: commits are authored by Echopraxium, with **no** `Co-Authored-By` trailer.
-- Changes delivered as **git patches** (`git am`).
+- Changes delivered as **git patches** (`git am`), built on the current HEAD; they never
+  edit `RA_FileTree.md` (owned by the GitHub Action). Michel runs `git pull` before `git am`.
 - EEPROM images: 32 768 bytes, padded with FF, rebuilt by `platforms/z80/tools/build.py`.
 
 ## Verification toolchain (Claude's environment)
@@ -71,7 +75,8 @@ The committed content on `main` is the sole source of truth for live files. Neve
 memory, stale uploads or project-knowledge copies for the current wiring or structure.
 
 - Raw CDN: `https://raw.githubusercontent.com/Echopraxium/retrocomputing-arena/main/<path>`
-- Refresh a clone: `git pull`
+- Refresh a clone: `git pull` (always before applying a patch: the Action may have pushed
+  a new `RA_FileTree.md`)
 
 ---
 
