@@ -1,4 +1,4 @@
-# Z80 breadboard computer
+# Z80 breadboard computer — breadboard-v1
 
 Step-by-step build of a Z80 computer on breadboards. Status and wiring details are kept in [`docs/`](docs/) (in French); this page is the quick reference.
 
@@ -31,8 +31,8 @@ No RAM yet, so the code avoids the stack: subroutines return through `JP (IY)`, 
 
 ```sh
 sudo apt install z80asm
-python3 tools/build.py firmware/max7219_panel/max7219_panel.asm   # -> .bin (32 KiB)
-python3 tools/sim.py   firmware/max7219_panel/max7219_panel.bin 200000
+python3 ../../tools/build.py firmware/max7219_panel/max7219_panel.asm   # -> .bin (32 KiB)
+python3 ../../tools/sim.py   firmware/max7219_panel/max7219_panel.bin 200000
 ```
 
 Program the `.bin` with the XGecu T48 / Xgpro: device *AT28C256*, binary file, offset 0.
@@ -48,3 +48,7 @@ python3 check_netlist.py  # exports the netlist with kicad-cli and compares it t
 ```
 
 The SA03-11EWA symbol lives in the project library `z80.kicad_sym`. The 74AHC125 uses KiCad's 74LS125 symbol (same pinout).
+
+## Parts
+
+Datasheets and pinouts: [Z80 family](../../datasheets/), [74xx](../../../../hardware/generic-ics/74xx/), [NE555](../../../../hardware/generic-ics/555/), [memories](../../../../hardware/memories/), [displays](../../../../hardware/displays/), [MAX7219](../../../../hardware/drivers/). Tools: [`/tools`](../../../../tools/).
